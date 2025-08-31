@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15
+    container_name: healthcare_db
+    restart: always
+    environment:
+      POSTGRES_USER: healthuser
+      POSTGRES_PASSWORD: healthpass
+      POSTGRES_DB: healthdb
+    ports:
+      - "5433:5432"   # host:container
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
